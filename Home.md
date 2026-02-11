@@ -1,9 +1,9 @@
-Welcome to the mujeres wiki!
+Welcome to the AppsWebProject wiki!
 
-## App description
+## App Description
 here something ....  . .   .    
 
-## Team member
+## Team members
 Name | Github | Email |  
 |---------------|---------------|---------------|
 Gabriela Sanabria | [gabriela611](https://github.com/gabriela611) | gsanabriag@eafit.edu.co |
