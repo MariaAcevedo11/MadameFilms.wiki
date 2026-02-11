@@ -17,6 +17,6 @@ Gabriela Martinez | user de gaby | correode gaby@eafit |
 
 ## Screenshots 
 
-[See screenshots page here](https://github.com/MariaAcevedo11/mujeres/wiki/Screenshots)
+[See page here](https://github.com/MariaAcevedo11/mujeres/wiki/Screenshots)
 
 
