@@ -10,8 +10,6 @@ Ejemplo de reglas esenciales:
 
 ## Welcome to our Programming Rules! :D 
 
----
-
 ### Routes
 
 ---
