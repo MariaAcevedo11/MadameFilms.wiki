@@ -51,7 +51,7 @@ Routes define the navigation structure. Keep them simple, consistent, and aligne
 
 - **Route-View Association**: Every route must point to a view component.
 - **Routes**: Must never directly reference reusable components.
-- **Admin guards**: Authentication guards must be defined in the archive guards.ts, not in router nor views.
+- **Admin guards**: Admin guards must be defined in the archive guards.ts, not in router nor views.
 
 **Example**:
 ```javascript
