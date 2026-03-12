@@ -7,7 +7,7 @@ These rules are mandatory and apply across the entire frontend codebase.
 - **Typed Functions**: All methods and functions must define parameter types and return types. No implicit any. Undefined and null can be used.
 - **Route-View Mapping**: Every route must be associated with a view component. No orphan routes.
 - **Single File Components**: Every view must be defined as a Single File Component (SFC) with .vue extension.
-- **Imports**: Group imports in alphabetical order within each group. External packages first, then internal (@/). Use path alias @/ for src/.
+- **Imports**: Group imports in alphabetical order within each group. External packages first, then internal.
 
 ## Views (Pages)
 
