@@ -65,11 +65,11 @@ const routes = [
 ];
 ```
 
-# Services
+## Services
 
 Services encapsulate business logic and access to stores.
 
-## Rules
+### Rules
 
 - **Classes with static methods**: One service per domain (e.g. BookService, ReviewService). Do not instantiate; call as BookService.getBooks().
 - **Read operations**: Read methods return interface types (e.g. BookInterface[], ReviewInterface | undefined) and read from the store via the composable (useBookStore(), etc.).
