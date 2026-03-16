@@ -8,7 +8,8 @@
 
 ## 3. Diagrama de clases  
 
-![WhatsApp Image 2026-01-27 at 4 58 07 PM](https://github.com/user-attachments/assets/860237f5-c2c3-4844-8b0c-e13b9a05b519)
+<img width="632" height="546" alt="image" src="https://github.com/user-attachments/assets/91b05c57-38a9-4f79-bd1d-1e4f5e097862" />
+
 
 ## 4. Diagrama de arquitectura  
 <Desarrolle un diagrama de la arquitectura de su proyecto Front-end (SPA), enfóquese en la relación entre los clientes y el servidor, y especifique claramente las capas que componen su proyecto Front-end (SPA).>
