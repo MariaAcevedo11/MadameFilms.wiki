@@ -1,6 +1,6 @@
 ## 1. Logo 
  
-<Dele una identidad a su equipo, diseñe un logo que represente a su equipo. Coloque en este espacio el logo de su equipo (no importa si el logo no tiene nada que ver con su proyecto). Lea el siguiente texto para que entienda que tipo de logo esperamos. >
+<img width="320" height="320" alt="image" src="https://github.com/user-attachments/assets/30fa8584-6733-466d-828d-3a635ee8f8d0" />
 
 ## 2. Definitive verbal mode 
 
