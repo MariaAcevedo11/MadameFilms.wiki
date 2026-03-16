@@ -4,7 +4,16 @@
 
 ## 2. Definitive verbal mode 
 
-<Explique en qué consiste el proyecto que pretende realizar, defina el alcance del proyecto, los actores involucrados y el beneficio de la propuesta que se presentará.>
+Madame Films is a web dashboard application focused on the exploration, cataloging, and evaluation of films with female protagonists. The project was conceived with the goal of giving visibility to female-led cinema by centralizing it in an interactive and visually engaging platform, where users can not only browse cinematographic content but also actively participate through personal reviews and ratings.
+The platform combines the features of a movie catalog with data analysis tools, allowing users to explore trends by genre, actress popularity, and thematic distribution of the available content.  
+
+The scope of Madame Films covers the development of a complete frontend web application built with Vue 3, TypeScript, and Tailwind CSS.  
+
+Three distinct actors interact with the Madame Films platform:
+Guest users, Registered users, Administrators.
+
+Madame Films addresses a gap in mainstream cinema platforms by creating a dedicated space for female-led storytelling.
+
 
 ## 3. UML Diagram  
 
@@ -12,4 +21,4 @@
 
 
 ## 4. Architecture Diagram
-<Desarrolle un diagrama de la arquitectura de su proyecto Front-end (SPA), enfóquese en la relación entre los clientes y el servidor, y especifique claramente las capas que componen su proyecto Front-end (SPA).>
+<img width="855" height="721" alt="image" src="https://github.com/user-attachments/assets/36da80d4-440d-4ca5-88ab-0088c9d5130b" />  
