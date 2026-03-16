@@ -1,9 +1,7 @@
-Welcome to the AppsWebProject wiki!
-
 ---
 
 ## App Description
-here something ....  . .   .    
+Madame Films is a web dashboard dedicated to celebrating films with female protagonist, the platform is built around films led by women which deserve a dedicated space to be discovered, discussed, and celebrated.
 
 ## Team members
 Name | Github | Email |  
@@ -18,5 +16,16 @@ Gabriela Martinez | user de gaby | correode gaby@eafit |
 ## Screenshots 
 
 [See page here](https://github.com/MariaAcevedo11/mujeres/wiki/Screenshots)
+
+--- 
+
+## Deliverables
+[Deliverable 1](https://github.com/MariaAcevedo11/MadameFilms/wiki/Deliverable-1)
+
+---
+
+## Guides
+[Programming Rules](https://github.com/MariaAcevedo11/MadameFilms/wiki/Programming-Rules)  
+[Programming Style](https://github.com/MariaAcevedo11/MadameFilms/wiki/Programming-Style-Guide)
 
 
