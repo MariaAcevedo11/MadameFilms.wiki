@@ -8,7 +8,7 @@ Name | Github | Email |
 |---------------|---------------|---------------|
 Gabriela Sanabria | [gabriela611](https://github.com/gabriela611) | gsanabriag@eafit.edu.co |
 Maria Acevedo | [MariaAcevedo11](https://github.com/MariaAcevedo11) | macevedo@eafit.edu.co |
-Gabriela Martinez | user de gaby | correode gaby@eafit |
+Gabriela Martinez | [flwergg](https://github.com/flwergg) | glmartinem@eafit.edu.co |
 
 
 ---
