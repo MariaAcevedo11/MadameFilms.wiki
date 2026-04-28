@@ -1,4 +1,6 @@
-# Prettier & ESLint
+# Programming Style Guide
+
+## Prettier & ESLint
  
 The project uses Prettier and ESLint as its primary tools for code formatting and quality control across the backend codebase. Together, they ensure that all TypeScript files remain clean, consistent, and free of common issues — regardless of who wrote them.
  
@@ -43,3 +45,7 @@ npm run lint:eslint
  
 - **Before committing changes** — `npm run format` + `npm run lint:eslint`
 - **Working in a team** — Run both to unify code style across contributors.
+
+
+# Programming Rules
+
