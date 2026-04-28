@@ -21,6 +21,8 @@ Gabriela Martinez | [flwergg](https://github.com/flwergg) | glmartinem@eafit.edu
 
 ## Deliverables
 [Deliverable 1](https://github.com/MariaAcevedo11/MadameFilms/wiki/Deliverable-1)
+[Deliverable 2](https://github.com/MariaAcevedo11/MadameFilms/wiki/Deliverable-2)
+
 
 ---
 
