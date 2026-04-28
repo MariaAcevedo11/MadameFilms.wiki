@@ -47,5 +47,132 @@ npm run lint:eslint
 - **Working in a team** — Run both to unify code style across contributors.
 
 
-# Programming Rules
+# Backend Programming Rules
 
+These rules are mandatory and apply across the entire backend codebase.
+ 
+## Essential Rules
+ 
+- **Typed Functions**: All methods and functions must define parameter types and return types. No implicit `any`. `undefined` and `null` can be used.
+- **File Naming**: All files must follow the pattern `model.type.ts` (e.g., `movies.service.ts`, `auth.controller.ts`, `user.module.ts`).
+- **Module Coverage**: Every model must have a controller, a service, and a module.
+- **Author Header**: Every file must include an author comment at the top (e.g., `// Author: María Acevedo`).
+- **Imports**: All imports must be alphabetically ordered and separated into at least two groups: external imports first, then internal imports. Each group must be labeled with a comment.
+
+---
+
+## Controllers
+ 
+Controllers handle incoming HTTP requests and delegate logic to services. They must not contain business logic.
+ 
+- **Decorator**: Every controller must use the `@Controller('route')` decorator.
+- **Constructor Injection**: Services must be injected through the constructor using `private readonly`.
+- **DTOs**: Every endpoint that receives a body must use a DTO with `@Body()`.
+- **Return Types**: All methods must declare an explicit return type.
+- **Guards**: Use `@UseGuards(AuthGuard('jwt'))` for protected endpoints. Guards must not be defined inline — use dedicated guard files.
+
+```typescript
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
+ 
+  @Post('login')
+  login(@Body() dto: LoginDto): Promise<{ access_token: string }> {
+    return this.authService.login(dto);
+  }
+}
+```
+
+---
+
+## Services
+ 
+Services encapsulate all business logic and interact directly with repositories. They are the only layer that accesses the database.
+ 
+- **Injectable**: Every service must use the `@Injectable()` decorator.
+- **Repository Pattern**: Services connect to the database through TypeORM repositories injected with `@InjectRepository()`.
+- **No Direct DB Access in Controllers**: Controllers must never interact with repositories directly — only through services.
+- **HTTP Exceptions**: Use NestJS HTTP exceptions (`NotFoundException`, `ConflictException`, etc.) to handle error cases. Never throw generic JavaScript errors.
+- **Return Types**: All methods must declare explicit return types using entity types or primitives.
+```typescript
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
+ 
+  findAll(): Promise<User[]> {
+    return this.usersRepository.find();
+  }
+}
+```
+
+---
+
+## Modules
+ 
+Modules define the boundaries of each feature and wire together controllers, services, and entities.
+ 
+- **One Module per Feature**: Each domain (e.g., `users`, `movies`, `auth`) must have its own module file.
+- **Decorator**: Every module must use the `@Module()` decorator.
+- **Entity Registration**: Entities must be registered in their feature module using `TypeOrmModule.forFeature([Entity])`.
+- **Exports**: If a service is used in another module, it must be listed in `exports`.
+---
+ 
+## Entities
+ 
+Entities represent database tables and define the data structure using TypeORM decorators.
+ 
+- **Decorator**: Every entity must use the `@Entity()` decorator.
+- **Primary Key**: Use `@PrimaryGeneratedColumn()` for auto-incremented IDs.
+- **Explicit Column Types**: Every column must declare its type explicitly using `@Column({ type: '...' })`.
+- **Dates**: Use `@CreateDateColumn()` for creation timestamps — do not use a plain `@Column()` for dates that are auto-generated.
+- **Relations**: Define relations with `@ManyToOne`, `@OneToMany`, etc. Use `@JoinColumn` and `@RelationId` to expose the foreign key as a scalar value.
+- **Cascade Deletes**: Set `onDelete: 'CASCADE'` on `@ManyToOne` relations where child records should be removed with the parent.
+```typescript
+@Entity()
+export class Movie {
+  @PrimaryGeneratedColumn()
+  id: number;
+ 
+  @Column({ type: 'text' })
+  title: string;
+ 
+  @CreateDateColumn()
+  releaseDate: Date;
+ 
+  @ManyToOne(() => Actress, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'actressId' })
+  actress: Actress;
+ 
+  @RelationId((movie: Movie) => movie.actress)
+  actressId: number;
+}
+```
+ 
+---
+
+## DTOs
+ 
+DTOs describe the shape of data received from requests. They are the contract between the client and the API.
+ 
+- **One DTO per Operation**: Each operation (create, update, login, register) must have its own DTO file inside a `dto/` folder within the feature module.
+- **Update DTOs**: Update DTOs must extend `PartialType(CreateXDto)` from `@nestjs/mapped-types` — never redefine fields manually.
+- **No Generated Fields**: DTOs must not include fields that are generated by the database or the service (e.g., auto-incremented `id`, `createdAt`).
+- **Validation**: Use `class-validator` decorators to validate all incoming fields. Never accept raw unvalidated data.
+```typescript
+// create-movie.dto.ts
+export class CreateMovieDto {
+  title: string;
+  description: string;
+  genre: string;
+  actressId: number;
+}
+ 
+// update-movie.dto.ts
+import { PartialType } from '@nestjs/mapped-types';
+import { CreateMovieDto } from './create-movie.dto';
+ 
+export class UpdateMovieDto extends PartialType(CreateMovieDto) {}
+```
