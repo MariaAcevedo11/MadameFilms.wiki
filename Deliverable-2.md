@@ -229,3 +229,14 @@ onMounted(async () => {
 - String fields must be trimmed before submission (`value.trim()`).
 - Bind forms in the template using `@submit.prevent="submitForm"`.
 - Show a success message via a reactive `ref<string>` after a successful submission.
+
+# Architecture Diagrams
+
+## Simplified Diagram (Client – Frontend – Backend)
+ <img width="827" height="232" alt="image" src="https://github.com/user-attachments/assets/c8971d83-c9f9-47b9-a9e1-abd24774fcd2"/>
+
+## Frontend SPA Architecture
+ <img width="892" height="502" alt="image" src="https://github.com/user-attachments/assets/18694a27-447b-49cb-b7b2-37bd9b2bec5d"/>
+
+## Backend API REST Architecture
+ <img width="1571" height="622" alt="image" src="https://github.com/user-attachments/assets/0c2869ce-ba14-4fbf-b98b-4289b773d8f5"/>
