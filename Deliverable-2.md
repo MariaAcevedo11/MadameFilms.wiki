@@ -176,3 +176,56 @@ import { CreateMovieDto } from './create-movie.dto';
  
 export class UpdateMovieDto extends PartialType(CreateMovieDto) {}
 ```
+
+---
+
+## Views
+
+Although backend has nothing to do with frontend directly, it affects the way we call and name the variables and frontend issues.
+
+### Reactive Variables
+ 
+Declare reactive variables at the top of `<script setup>`, grouped and labeled by purpose with comments. The expected order is:
+ 
+1. Reactive variables (`ref`, `computed`)
+2. Selectors (data loaded for dropdowns or lists)
+3. Forms
+4. Functions
+5. `onMounted`
+```typescript
+// Reactive variables
+const successMessage = ref('');
+ 
+// Selectors
+const selectedMovieId = ref<number | ''>('');
+const selectorMovies = ref<MovieInterface[] | null>(null);
+ 
+// Forms
+const form = ref<CreateReviewDTO>({ ... });
+```
+ 
+### Data Fetching
+ 
+- All data fetching must go through services. Views must never call repositories or stores directly.
+- Initial data fetching must be placed inside `onMounted`. Label it with a comment.
+- Wrap all `onMounted` logic in a `try/catch` and log errors with `console.error`.
+```typescript
+//On Mounted
+onMounted(async () => {
+  try {
+    selectorMovies.value = await MovieService.getMovies();
+  } catch (error) {
+    console.error(error);
+  }
+});
+```
+ 
+---
+
+### Forms
+ 
+- Form state must be declared as a typed `ref` using the corresponding DTO type.
+- Every form must have a `submitForm` function and a `resetForm` function.
+- String fields must be trimmed before submission (`value.trim()`).
+- Bind forms in the template using `@submit.prevent="submitForm"`.
+- Show a success message via a reactive `ref<string>` after a successful submission.
